@@ -81,24 +81,20 @@ class RequestItem extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(width: 8),
-              Column(
-                mainAxisSize: MainAxisSize.min,
-                mainAxisAlignment: MainAxisAlignment.end,
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Chip(
-                    backgroundColor: _statusColor(request.status, context),
-                    label: Text(
-                      request.status.name,
-                      style: const TextStyle(color: Colors.white, fontSize: 12),
-                    ),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 0,
-                    ),
+              const SizedBox(width: 10),
+              Padding(
+                padding: const EdgeInsets.only(top: 40),
+                child: Chip(
+                  backgroundColor: _statusColor(request.status, context),
+                  label: Text(
+                    request.status.name,
+                    style: const TextStyle(color: Colors.white, fontSize: 12),
                   ),
-                ],
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 0,
+                  ),
+                ),
               ),
             ],
           ),

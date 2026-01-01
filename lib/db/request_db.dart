@@ -6,15 +6,7 @@ class RequestDb {
   Future<void> insertRequest(Request request) async {
     DonifyDatabase database = DonifyDatabase();
     final db = await database.getDatabase();
-    db.insert('requests', {
-      'id': request.id,
-      'name': request.name,
-      'phoneNumber': request.phoneNumber,
-      'date': request.date.millisecondsSinceEpoch,
-      'category': request.category.name,
-      'location': request.location.name,
-      'status': request.status.name,
-    });
+    db.insert('requests', request.toMap());
   }
 
   Future<List<Request>> loadRequests() async {

@@ -7,7 +7,7 @@ void showFlush(BuildContext context, String type) {
         ? '🙏 Thank you for your donation!'
         : '📩 Your request has been submitted!',
     duration: Duration(seconds: 2),
-    backgroundColor: Colors.blueAccent,
+    backgroundColor: Colors.blue.shade200,
     margin: EdgeInsets.all(8),
     borderRadius: BorderRadius.circular(15),
     flushbarPosition: FlushbarPosition.TOP,

@@ -1,10 +1,8 @@
 import 'package:donify/db/donation_db.dart';
 import 'package:donify/models/donation.dart';
-//import 'package:donify/services/delete.dart';
 import 'package:donify/widgets/donation_list.dart';
 import 'package:donify/widgets/new_donation.dart';
 import 'package:flutter/material.dart';
-//import 'package:uuid/uuid.dart';
 
 class DonationPage extends StatefulWidget {
   const DonationPage({super.key});
@@ -33,25 +31,13 @@ class _DonationPageState extends State<DonationPage> {
     _loadDonations();
   }
 
-  Future<void> _deleteDonation(Donation donation) async {
-    DonationDb().deleteDonation(donation);
-    _loadDonations(); // refresh list
-  }
-
   void _openAddDonationOverlay() {
     showModalBottomSheet(
       context: context,
-      builder: (ctx) =>
-          NewDonation(addNewDonation: _addDonation), //_addNewDonation),
+      builder: (ctx) => NewDonation(addNewDonation: _addDonation),
       isScrollControlled: true,
     );
   }
-
-  /* void _addNewDonation(Donation donation) async {
-    setState(() {
-      registeredDonations.add(donation);
-    });
-  }*/
 
   @override
   Widget build(BuildContext context) {
@@ -88,12 +74,6 @@ class _DonationPageState extends State<DonationPage> {
                     duration: Duration(seconds: 3),
                   ),
                 );
-                /*deleteItem<Donation>(
-                  context: context,
-                  list: registeredDonations,
-                  item: donation,
-                  onUndo: () => setState(() {}),
-                );*/
               },
             ),
           ),

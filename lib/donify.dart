@@ -135,27 +135,29 @@ class _DonifyState extends State<Donify> {
     ];
     return Scaffold(
       appBar: AppBar(
-        title: Text('Donify', style: TextStyle(fontSize: 14)),
+        title: Text(
+          'Donify',
+          style: TextStyle(fontSize: 15, color: Color.fromARGB(255, 1, 41, 59)),
+        ),
         automaticallyImplyLeading: true,
         toolbarHeight: 40,
-        backgroundColor: Color.fromARGB(246, 46, 73, 224),
+        backgroundColor: Colors.blue.shade50,
       ),
       drawer: DonifyDrawer(
         isDarkMode: widget.isDarkMode,
         onThemeChanged: widget.onThemeChanged,
       ),
-      backgroundColor: Color.fromARGB(230, 64, 91, 248),
-      body: pages[_selectedIndex],
+      backgroundColor: Colors.blue.shade200,
       bottomNavigationBar: BottomNavigationBar(
         items: [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
           BottomNavigationBarItem(
             icon: Icon(Icons.check),
-            label: 'DoneRequest',
+            label: 'MatchedRequests',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.timelapse_rounded),
-            label: 'RemainRequest',
+            label: 'UnMatchedRequests',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.add_chart_rounded),
@@ -166,7 +168,21 @@ class _DonifyState extends State<Donify> {
         currentIndex: _selectedIndex,
         selectedItemColor: const Color.fromARGB(255, 5, 110, 158),
         unselectedItemColor: const Color.fromARGB(153, 119, 195, 245),
-        // backgroundColor: const Color.fromARGB(246, 163, 165, 28),
+        //backgroundColor: Color.fromARGB(255, 29, 82, 116),
+      ),
+      body: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            colors: [
+              Colors.blue.shade200,
+              Colors.blue.shade50,
+              Colors.blue.shade100,
+            ],
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+          ),
+        ),
+        child: pages[_selectedIndex],
       ),
     );
   }

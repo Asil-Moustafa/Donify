@@ -16,7 +16,7 @@ class DonifyDrawer extends StatelessWidget {
         padding: EdgeInsets.zero,
         children: [
           DrawerHeader(
-            decoration: BoxDecoration(color: Color.fromARGB(255, 46, 73, 224)),
+            decoration: BoxDecoration(color: Colors.blue.shade200),
             child: Text(
               'Donify Menu',
               style: TextStyle(color: Colors.white, fontSize: 24),

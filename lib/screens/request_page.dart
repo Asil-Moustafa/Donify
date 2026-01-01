@@ -12,24 +12,7 @@ class RequestPage extends StatefulWidget {
 }
 
 class _RequestPageState extends State<RequestPage> {
-  List<Request> registeredRequests = [
-    /*Request(
-      id: Uuid().v4(),
-      name: 'lara',
-      location: Location.baalbek,
-      date: DateTime.now(),
-      phoneNumber: 03112434,
-      category: Category.money,
-    ),
-    Request(
-      id: Uuid().v4(),
-      name: 'nour',
-      location: Location.south,
-      date: DateTime.now(),
-      phoneNumber: 03112434,
-      category: Category.money,
-    ),*/
-  ];
+  List<Request> registeredRequests = [];
   Future<void> _loadRequests() async {
     final loadedRequests = await RequestDb().loadRequests();
     setState(() {
@@ -39,11 +22,6 @@ class _RequestPageState extends State<RequestPage> {
 
   Future<void> _addRequest(Request request) async {
     await RequestDb().insertRequest(request);
-    _loadRequests();
-  }
-
-  Future<void> _deleteRequest(Request request) async {
-    RequestDb().deleteRequest(request);
     _loadRequests();
   }
 
@@ -61,7 +39,12 @@ class _RequestPageState extends State<RequestPage> {
     _loadRequests();
   }
 
-  /* void _addNewRequest(Request request) async {
+  /* Future<void> _deleteRequest(Request request) async {
+    RequestDb().deleteRequest(request);
+    _loadRequests();
+  }
+
+   void _addNewRequest(Request request) async {
     setState(() {
       registeredRequests.add(request);
     });

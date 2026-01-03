@@ -37,6 +37,10 @@ class _DonifyState extends State<Donify> {
     //final List<Donation> donationCopy = List.from(donations);
 
     for (final request in requests) {
+      if (request.status == Status.done) {
+        doneList.add(request);
+        continue;
+      }
       final matchIndex = donations.indexWhere(
         (donation) =>
             donation.status == DonationStatus.pending &&
@@ -55,46 +59,21 @@ class _DonifyState extends State<Donify> {
           date: request.date,
           status: Status.done,
         );
-
         await _requestDb.updateRequest(updatedRequest);
-        for (final request in requests) {
-          final matchIndex = donations.indexWhere(
-            (donation) =>
-                donation.status == DonationStatus.pending &&
-                donation.category == request.category &&
-                donation.location == request.location,
-          );
+        requests[matchIndex] = updatedRequest;
 
-          if (matchIndex != -1) {
-            final matchedDonation = donations[matchIndex];
-            final updatedDonation = Donation(
-              id: matchedDonation.id,
-              title: matchedDonation.title,
-              date: matchedDonation.date,
-              info: matchedDonation.info,
-              category: matchedDonation.category,
-              location: matchedDonation.location,
-              status: DonationStatus.used,
-            );
-            await _donationDb.updateDonation(updatedDonation);
-            donations[matchIndex] = updatedDonation;
-
-            final updatedRequest = Request(
-              id: request.id,
-              name: request.name,
-              phoneNumber: request.phoneNumber,
-              category: request.category,
-              location: request.location,
-              date: request.date,
-              status: Status.done,
-            );
-            await _requestDb.updateRequest(updatedRequest);
-
-            doneList.add(updatedRequest);
-          } else {
-            remainingList.add(request);
-          }
-        }
+        final matchedDonation = donations[matchIndex];
+        final updatedDonation = Donation(
+          id: matchedDonation.id,
+          title: matchedDonation.title,
+          date: matchedDonation.date,
+          info: matchedDonation.info,
+          category: matchedDonation.category,
+          location: matchedDonation.location,
+          status: DonationStatus.used,
+        );
+        await _donationDb.updateDonation(updatedDonation);
+        donations[matchIndex] = updatedDonation;
 
         doneList.add(request);
         //donations.removeAt(matchIndex);
@@ -114,16 +93,16 @@ class _DonifyState extends State<Donify> {
 
   Future<void> _onItemTapped(int index) async {
     if (index == 3) {
-      await loadData(); // refresh data from DB first
+      await loadData();
     }
     setState(() => _selectedIndex = index);
   }
-
+  /*
   @override
   void initState() {
     super.initState();
     loadData();
-  }
+  }*/
 
   @override
   Widget build(BuildContext context) {
@@ -137,11 +116,13 @@ class _DonifyState extends State<Donify> {
       appBar: AppBar(
         title: Text(
           'Donify',
-          style: TextStyle(fontSize: 15, color: Color.fromARGB(255, 1, 41, 59)),
+          style: TextStyle(
+            fontSize: 15,
+          ), //color: Color.fromARGB(255, 1, 41, 59)),
         ),
         automaticallyImplyLeading: true,
         toolbarHeight: 40,
-        backgroundColor: Colors.blue.shade50,
+        //backgroundColor: Colors.blue.shade50,
       ),
       drawer: DonifyDrawer(
         isDarkMode: widget.isDarkMode,
@@ -168,7 +149,6 @@ class _DonifyState extends State<Donify> {
         currentIndex: _selectedIndex,
         selectedItemColor: const Color.fromARGB(255, 5, 110, 158),
         unselectedItemColor: const Color.fromARGB(153, 119, 195, 245),
-        //backgroundColor: Color.fromARGB(255, 29, 82, 116),
       ),
       body: Container(
         decoration: BoxDecoration(

@@ -14,20 +14,11 @@ class RequestDb {
     final db = await database.getDatabase();
     final result = await db.query('requests');
     List<Request> resultList = result.map((row) {
-      final dynamic phoneRaw = row['phoneNumber'];
-      final int phoneNumber = phoneRaw is int
-          ? phoneRaw
-          : int.tryParse(phoneRaw?.toString() ?? '') ?? 0;
-      final dynamic dateRaw = row['date'];
-      final int dateMillis = dateRaw is int
-          ? dateRaw
-          : int.tryParse(dateRaw?.toString() ?? '') ?? 0;
-
       return Request(
         id: row['id'] as String,
         name: row['name'] as String,
-        phoneNumber: phoneNumber,
-        date: DateTime.fromMillisecondsSinceEpoch(dateMillis),
+        phoneNumber: row['phoneNumber'] as int,
+        date: DateTime.fromMillisecondsSinceEpoch(row['date'] as int),
         category: Category.values.firstWhere((c) => c.name == row['category']),
         location: Location.values.firstWhere((l) => l.name == row['location']),
         status: Status.values.firstWhere((l) => l.name == row['status']),

@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:donify/db/donation_db.dart';
 import 'package:donify/db/request_db.dart';
 import 'package:donify/screens/donation_page.dart';
@@ -16,6 +18,16 @@ class _HomePageState extends State<HomePage> {
   final RequestDb _requestDb = RequestDb();
   int donationCount = 0;
   int requestCount = 0;
+  Random random = Random();
+  int randomIndex = 0;
+
+  final List<String> motivation = [
+    'Make a Difference...❤️',
+    'Give Hope...🌟',
+    'Small gift, big impact...🎁',
+    'Be the reason someone smiles...😊',
+    'Together, we make a difference...🤝',
+  ];
 
   @override
   void initState() {
@@ -30,6 +42,13 @@ class _HomePageState extends State<HomePage> {
     setState(() {
       donationCount = donations.length;
       requestCount = requests.length;
+      onTap();
+    });
+  }
+
+  void onTap() {
+    setState(() {
+      randomIndex = random.nextInt(motivation.length);
     });
   }
 
@@ -38,34 +57,29 @@ class _HomePageState extends State<HomePage> {
     return Padding(
       padding: const EdgeInsets.all(16),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const SizedBox(height: 6),
           Text(
-            'How can we help today?',
+            'Hello User 👋🏼,\nHow can we help today?',
             style: TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.bold,
               color: Colors.black,
             ),
+            textAlign: TextAlign.center,
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: 30),
           TextField(
             decoration: InputDecoration(
               hintText: 'Search donations or requests',
-              prefixIcon: const Icon(Icons.search),
-              contentPadding: const EdgeInsets.symmetric(
-                vertical: 0,
-                horizontal: 12,
-              ),
+              prefixIcon: Icon(Icons.search),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
               ),
             ),
           ),
-          const SizedBox(height: 16),
+          SizedBox(height: 16),
 
-          // summary cards row
           Row(
             children: [
               Expanded(
@@ -75,26 +89,28 @@ class _HomePageState extends State<HomePage> {
                   ),
                   elevation: 2,
                   child: Padding(
-                    padding: const EdgeInsets.all(12),
+                    padding: EdgeInsets.all(12),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
+                        Text(
                           'Donations',
                           style: TextStyle(fontSize: 12, color: Colors.grey),
                         ),
-                        const SizedBox(height: 6),
+                        SizedBox(height: 6),
                         Text(
                           '$donationCount',
-                          style: Theme.of(context).textTheme.titleLarge
-                              ?.copyWith(fontWeight: FontWeight.bold),
+                          style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ],
                     ),
                   ),
                 ),
               ),
-              const SizedBox(width: 12),
+              SizedBox(width: 12),
               Expanded(
                 child: Card(
                   shape: RoundedRectangleBorder(
@@ -106,15 +122,17 @@ class _HomePageState extends State<HomePage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
+                        Text(
                           'Requests',
                           style: TextStyle(fontSize: 12, color: Colors.grey),
                         ),
-                        const SizedBox(height: 6),
+                        SizedBox(height: 6),
                         Text(
                           '$requestCount',
-                          style: Theme.of(context).textTheme.titleLarge
-                              ?.copyWith(fontWeight: FontWeight.bold),
+                          style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ],
                     ),
@@ -123,7 +141,7 @@ class _HomePageState extends State<HomePage> {
               ),
             ],
           ),
-          const SizedBox(height: 16),
+          SizedBox(height: 16),
           Row(
             children: [
               Expanded(
@@ -131,55 +149,70 @@ class _HomePageState extends State<HomePage> {
                   onPressed: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (_) => const DonationPage()),
-                    );
+                      MaterialPageRoute(builder: (ctx) => DonationPage()),
+                    ).then((_) {
+                      loadCounts();
+                    });
                   },
                   style: ElevatedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(vertical: 18),
+                    padding: EdgeInsets.symmetric(vertical: 18),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
                   ),
-                  child: const Text(
+                  child: Text(
                     'I want to Donate',
                     textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: Color.fromARGB(255, 132, 187, 214),
+                    ),
                   ),
                 ),
               ),
-              const SizedBox(width: 12),
+              SizedBox(width: 12),
               Expanded(
                 child: ElevatedButton(
                   onPressed: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (_) => const RequestPage()),
-                    );
+                      MaterialPageRoute(builder: (ctx) => const RequestPage()),
+                    ).then((_) {
+                      loadCounts();
+                    });
                   },
                   style: ElevatedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(vertical: 18),
+                    padding: EdgeInsets.symmetric(vertical: 18),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
                   ),
-                  child: const Text(
+                  child: Text(
                     'I Need Donations',
                     textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: Color.fromARGB(255, 132, 187, 214),
+                    ),
                   ),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 18),
+          SizedBox(height: 18),
           Card(
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12),
             ),
             elevation: 2,
-            child: Container(
+            child: SizedBox(
               width: double.infinity,
               child: Padding(
                 padding: EdgeInsets.all(12),
-                child: Text('Thank you for making a difference!'),
+                child: InkWell(
+                  onTap: onTap,
+                  child: Text(motivation[randomIndex]),
+                ),
               ),
             ),
           ),

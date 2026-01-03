@@ -1,5 +1,6 @@
 import 'package:donify/models/donation.dart';
 import 'package:donify/models/request.dart';
+import 'package:donify/screens/request_detail.dart';
 import 'package:flutter/material.dart';
 
 class RequestItem extends StatelessWidget {
@@ -22,9 +23,14 @@ class RequestItem extends StatelessWidget {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: InkWell(
         borderRadius: BorderRadius.circular(12),
-        onTap: () => ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Tapped "${request.name}"'))),
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (ctx) => RequestDetail(request: request),
+            ),
+          );
+        },
         child: Padding(
           padding: const EdgeInsets.all(12),
           child: Row(
@@ -46,13 +52,13 @@ class RequestItem extends StatelessWidget {
                   children: [
                     Text(
                       request.name,
-                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w600,
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
                       ),
                       maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
                     ),
-                    const SizedBox(height: 6),
+                    SizedBox(height: 6),
                     Row(
                       children: [
                         const Icon(
@@ -68,12 +74,12 @@ class RequestItem extends StatelessWidget {
                               color: Colors.grey,
                               fontSize: 13,
                             ),
-                            overflow: TextOverflow.ellipsis,
+                            // overflow: TextOverflow.ellipsis,
                           ),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 8),
+                    SizedBox(height: 8),
                     Text(
                       request.formattedDate,
                       style: const TextStyle(color: Colors.grey, fontSize: 12),

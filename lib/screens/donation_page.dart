@@ -13,11 +13,6 @@ class DonationPage extends StatefulWidget {
 
 class _DonationPageState extends State<DonationPage> {
   List<Donation> registeredDonations = [];
-  @override
-  void initState() {
-    super.initState();
-    _loadDonations();
-  }
 
   Future<void> _loadDonations() async {
     final loadedDonations = await DonationDb().loadDonations();
@@ -31,6 +26,41 @@ class _DonationPageState extends State<DonationPage> {
     _loadDonations();
   }
 
+  void _deleteDonation(Donation donation) {
+    if (donation.status == DonationStatus.pending) {
+      final int index = registeredDonations.indexOf(donation);
+      setState(() {
+        registeredDonations.removeAt(index);
+        DonationDb().deleteDonation(donation);
+      });
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Donation deleted'),
+          duration: Duration(seconds: 3),
+          action: SnackBarAction(
+            label: 'Undo',
+            onPressed: () {
+              setState(() {
+                registeredDonations.insert(index, donation);
+                DonationDb().insertDonation(donation);
+              });
+            },
+          ),
+        ),
+      );
+      Future.delayed(Duration(seconds: 2), () {
+        ScaffoldMessenger.of(context).hideCurrentSnackBar();
+      });
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Only pending donations can be deleted')),
+      );
+    }
+
+    _loadDonations();
+  }
+
   void _openAddDonationOverlay() {
     showModalBottomSheet(
       context: context,
@@ -40,7 +70,28 @@ class _DonationPageState extends State<DonationPage> {
   }
 
   @override
+  void initState() {
+    super.initState();
+    _loadDonations();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    if (registeredDonations.isEmpty) {
+      return Scaffold(
+        appBar: AppBar(title: const Text("Donations")),
+        body: Center(child: Text('No donations registered yet.')),
+        floatingActionButton: FloatingActionButton(
+          onPressed: _openAddDonationOverlay,
+          backgroundColor: Color.fromARGB(255, 105, 185, 250),
+          hoverColor: Color.fromARGB(255, 121, 212, 255),
+          elevation: 5,
+          child: Icon(Icons.add),
+        ),
+        floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
+        backgroundColor: Color.fromARGB(255, 131, 199, 255),
+      );
+    }
     return Scaffold(
       appBar: AppBar(title: const Text("Donations")),
       body: Column(
@@ -49,41 +100,20 @@ class _DonationPageState extends State<DonationPage> {
           Expanded(
             child: DonationList(
               donationList: registeredDonations,
-              onDeleteDonation: (donation) async {
-                final int index = registeredDonations.indexOf(donation);
-                if (index == -1) return;
-
-                // remove from UI and DB immediately
-                registeredDonations.removeAt(index);
-                setState(() {});
-                DonationDb().deleteDonation(donation);
-
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text('Donation deleted'),
-                    action: SnackBarAction(
-                      label: 'Undo',
-                      onPressed: () async {
-                        // re-insert into DB and UI if user undoes
-                        await DonationDb().insertDonation(donation);
-                        setState(
-                          () => registeredDonations.insert(index, donation),
-                        );
-                      },
-                    ),
-                    duration: Duration(seconds: 3),
-                  ),
-                );
-              },
+              onDeleteDonation: _deleteDonation,
             ),
           ),
         ],
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: _openAddDonationOverlay,
-        child: const Icon(Icons.add),
+        backgroundColor: Color.fromARGB(255, 105, 185, 250),
+        hoverColor: Color.fromARGB(255, 121, 212, 255),
+        elevation: 5,
+        child: Icon(Icons.add),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
+      backgroundColor: Color.fromARGB(255, 109, 183, 243),
     );
   }
 }

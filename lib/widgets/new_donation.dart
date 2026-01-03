@@ -15,7 +15,7 @@ class _NewDonationState extends State<NewDonation> {
   final _titleController = TextEditingController();
   final _infoController = TextEditingController();
   Location _selectedLocation = Location.beirut;
-  DateTime _selectedDate = DateTime.now();
+  final DateTime _selectedDate = DateTime.now();
   Category _selectedCategory = Category.money;
 
   void _submitExpenseForm() {
@@ -56,7 +56,7 @@ class _NewDonationState extends State<NewDonation> {
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(20),
+      padding: EdgeInsets.all(20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -70,7 +70,7 @@ class _NewDonationState extends State<NewDonation> {
               ),
             ),
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: 12),
           Row(
             children: [
               Expanded(
@@ -84,7 +84,7 @@ class _NewDonationState extends State<NewDonation> {
                   ),
                 ),
               ),
-              const SizedBox(width: 12),
+              SizedBox(width: 12),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
@@ -95,9 +95,9 @@ class _NewDonationState extends State<NewDonation> {
             ],
           ),
 
-          const SizedBox(height: 12),
+          SizedBox(height: 12),
           DropdownButtonFormField<Category>(
-            value: _selectedCategory,
+            initialValue: _selectedCategory,
             decoration: InputDecoration(
               labelText: 'Category',
               border: OutlineInputBorder(
@@ -117,9 +117,9 @@ class _NewDonationState extends State<NewDonation> {
               setState(() => _selectedCategory = value);
             },
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: 12),
           DropdownButtonFormField<Location>(
-            value: _selectedLocation,
+            initialValue: _selectedLocation,
             decoration: InputDecoration(
               labelText: 'Location',
               border: OutlineInputBorder(
@@ -139,7 +139,7 @@ class _NewDonationState extends State<NewDonation> {
               setState(() => _selectedLocation = value);
             },
           ),
-          const SizedBox(height: 20),
+          SizedBox(height: 20),
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
@@ -150,17 +150,17 @@ class _NewDonationState extends State<NewDonation> {
                   ),
                 ),
                 onPressed: () => Navigator.pop(context),
-                child: const Text('Cancel'),
+                child: Text('Cancel'),
               ),
-              const SizedBox(width: 12),
-              ElevatedButton(
-                style: ElevatedButton.styleFrom(
+              SizedBox(width: 12),
+              OutlinedButton(
+                style: OutlinedButton.styleFrom(
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8),
                   ),
                 ),
                 onPressed: _submitExpenseForm,
-                child: const Text('Save Donation'),
+                child: Text('Save Donation'),
               ),
             ],
           ),

@@ -11,18 +11,12 @@ class StatisticsChart extends StatelessWidget {
     required this.donationPercents,
     required this.requestPercents,
   });
+
   List<PieChartSectionData> _buildPieSections(
     Map<Category, double> data,
-    Color baseColor,
+    List<Color> colors,
   ) {
     final total = data.values.fold(0.0, (a, b) => a + b);
-    final colors = [
-      baseColor,
-      baseColor.withOpacity(0.8),
-      baseColor.withOpacity(0.6),
-      baseColor.withOpacity(0.4),
-      baseColor.withOpacity(0.2),
-    ];
 
     return List.generate(Category.values.length, (index) {
       final category = Category.values[index];
@@ -33,9 +27,9 @@ class StatisticsChart extends StatelessWidget {
         value: value,
         title: '${percentage.toStringAsFixed(1)}%',
         color: colors[index % colors.length],
-        radius: 60,
-        titleStyle: TextStyle(
-          fontSize: 12,
+        radius: 55,
+        titleStyle: const TextStyle(
+          fontSize: 13,
           fontWeight: FontWeight.bold,
           color: Colors.white,
         ),
@@ -43,76 +37,92 @@ class StatisticsChart extends StatelessWidget {
     });
   }
 
-  Widget _buildLegend(Map<Category, double> data, Color baseColor) {
-    final colors = [
-      baseColor,
-      baseColor.withOpacity(0.8),
-      baseColor.withOpacity(0.6),
-      baseColor.withOpacity(0.4),
-      baseColor.withOpacity(0.2),
-    ];
+  Widget _buildLegend(List<Color> colors) {
+    return Wrap(
+      spacing: 10,
+      runSpacing: 5,
+      children: List.generate(Category.values.length, (index) {
+        final category = Category.values[index];
+        return Chip(
+          avatar: CircleAvatar(
+            backgroundColor: colors[index % colors.length],
+            radius: 6,
+          ),
+          label: Text(category.name),
+          backgroundColor: Colors.grey.shade100,
+        );
+      }),
+    );
+  }
 
-    return Padding(
-      padding: const EdgeInsets.only(top: 8.0),
-      child: Wrap(
-        spacing: 12,
-        runSpacing: 8,
-        children: List.generate(Category.values.length, (index) {
-          final category = Category.values[index];
-          return Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 12,
-                height: 12,
-                color: colors[index % colors.length],
-              ),
-              SizedBox(width: 4),
-              Text(category.name),
-            ],
-          );
-        }),
-      ),
+  Widget _buildChartBlock(
+    String title,
+    Map<Category, double> data,
+    List<Color> colors,
+  ) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          title,
+          style: const TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.bold,
+            color: Colors.black,
+          ),
+          textAlign: TextAlign.left,
+        ),
+        SizedBox(height: 12),
+        SizedBox(
+          height: 200,
+          child: PieChart(
+            PieChartData(
+              sections: _buildPieSections(data, colors),
+              sectionsSpace: 2,
+              centerSpaceRadius: 40,
+            ),
+          ),
+        ),
+        SizedBox(height: 12),
+        _buildLegend(colors),
+      ],
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    final donationColors = [
+      Colors.blue.shade600,
+      Colors.blue.shade400,
+      Colors.blue.shade200,
+      Colors.indigo.shade300,
+      Colors.indigo.shade100,
+    ];
+
+    final requestColors = [
+      Colors.green.shade600,
+      Colors.green.shade400,
+      Colors.green.shade200,
+      Colors.teal.shade300,
+      Colors.teal.shade100,
+    ];
+
     return SingleChildScrollView(
+      padding: EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            'Donations by Category',
-            style: Theme.of(context).textTheme.titleLarge,
+          _buildChartBlock(
+            "Donations by Category:",
+            donationPercents,
+            donationColors,
           ),
-          SizedBox(
-            height: 250,
-            child: PieChart(
-              PieChartData(
-                sections: _buildPieSections(donationPercents, Colors.green),
-                sectionsSpace: 2,
-                centerSpaceRadius: 40,
-              ),
-            ),
+          const SizedBox(height: 30),
+          _buildChartBlock(
+            "Requests by Category:",
+            requestPercents,
+            requestColors,
           ),
-          _buildLegend(donationPercents, Colors.green),
-          SizedBox(height: 32),
-          Text(
-            'Requests by Category',
-            style: Theme.of(context).textTheme.titleLarge,
-          ),
-          SizedBox(
-            height: 250,
-            child: PieChart(
-              PieChartData(
-                sections: _buildPieSections(requestPercents, Colors.blue),
-                sectionsSpace: 2,
-                centerSpaceRadius: 40,
-              ),
-            ),
-          ),
-          _buildLegend(requestPercents, Colors.blue),
         ],
       ),
     );

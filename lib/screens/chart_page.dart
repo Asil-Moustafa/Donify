@@ -22,14 +22,11 @@ class ChartPage extends StatelessWidget {
     final donationPercents = _calculatePercentages(donations);
     final requestPercents = _calculatePercentages(requests);
 
-    return Scaffold(
-      appBar: AppBar(title: Text('Statistics')),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: StatisticsChart(
-          donationPercents: donationPercents,
-          requestPercents: requestPercents,
-        ),
+    return Padding(
+      padding: const EdgeInsets.all(10),
+      child: StatisticsChart(
+        donationPercents: donationPercents,
+        requestPercents: requestPercents,
       ),
     );
   }

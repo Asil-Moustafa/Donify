@@ -20,8 +20,6 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-  //User? _registeredUser;
-  //User? _loggedInUser;
   bool isDarkMode = false;
   @override
   Widget build(BuildContext context) {

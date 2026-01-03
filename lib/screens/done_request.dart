@@ -14,7 +14,6 @@ class DoneRequest extends StatefulWidget {
 class _DoneRequestState extends State<DoneRequest> {
   final RequestDb _requestDb = RequestDb();
   List<Request> _done = [];
-  bool _loading = true;
 
   @override
   void initState() {
@@ -26,13 +25,11 @@ class _DoneRequestState extends State<DoneRequest> {
     final all = await _requestDb.loadRequests();
     setState(() {
       _done = all.where((r) => r.status == Status.done).toList();
-      _loading = false;
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    if (_loading) return Center(child: CircularProgressIndicator());
     if (_done.isEmpty) return Center(child: Text('No done requests'));
     return RefreshIndicator(
       onRefresh: _loadDone,

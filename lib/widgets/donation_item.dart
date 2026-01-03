@@ -37,21 +37,13 @@ class DonationItem extends StatelessWidget {
                   children: [
                     Text(
                       donation.title,
-                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w600,
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
                       ),
                     ),
-                    const SizedBox(height: 6),
-                    Text(
-                      donation.info,
-                      style: const TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
-                        color: Color.fromARGB(255, 4, 36, 92),
-                      ),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                    ),
+                    SizedBox(height: 6),
+                    Text(donation.info, style: const TextStyle(fontSize: 12)),
                   ],
                 ),
               ),
@@ -73,12 +65,21 @@ class DonationItem extends StatelessWidget {
                         size: 14,
                         color: Colors.grey,
                       ),
-                      const SizedBox(width: 4),
+                      SizedBox(width: 4),
                       Text(
                         donation.location.name,
                         style: const TextStyle(color: Colors.grey),
                       ),
                     ],
+                  ),
+                  Text(
+                    donation.status.name,
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: donation.status == DonationStatus.pending
+                          ? Colors.orange
+                          : Colors.green,
+                    ),
                   ),
                 ],
               ),

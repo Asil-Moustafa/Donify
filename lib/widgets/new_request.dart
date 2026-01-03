@@ -17,22 +17,12 @@ class _NewRequestState extends State<NewRequest> {
   final _phoneNumberController = TextEditingController();
   Location _selectedLocation = Location.beirut;
   Category _selectedCategory = Category.money;
-  Status _requestStatus = Status.pending;
-  DateTime _selectedDate = DateTime.now();
-
-  /*Future<void> _pickDate() async {
-    final picked = await showDatePicker(
-      context: context,
-      initialDate: _selectedDate,
-      firstDate: DateTime(2000),
-      lastDate: DateTime(2100),
-    );
-    if (picked != null) setState(() => _selectedDate = picked);
-  }*/
+  final Status _requestStatus = Status.pending;
+  final DateTime _selectedDate = DateTime.now();
 
   void _submitExpenseForm() {
     var phone = int.tryParse(_phoneNumberController.text);
-    var phoneIsInvalid = phone == null || phone <= 0;
+    var phoneIsInvalid = phone == null || phone != 8;
     if (_nameController.text.trim().isEmpty ||
         _phoneNumberController.text.trim().isEmpty ||
         phoneIsInvalid) {
@@ -72,7 +62,7 @@ class _NewRequestState extends State<NewRequest> {
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(20),
+      padding: EdgeInsets.all(20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -86,12 +76,13 @@ class _NewRequestState extends State<NewRequest> {
               ),
             ),
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: 12),
           Row(
             children: [
               Expanded(
                 child: TextFormField(
                   controller: _phoneNumberController,
+                  maxLength: 8,
                   keyboardType: TextInputType.number,
                   decoration: InputDecoration(
                     labelText: 'Phone Number',
@@ -101,7 +92,7 @@ class _NewRequestState extends State<NewRequest> {
                   ),
                 ),
               ),
-              const SizedBox(width: 12),
+              SizedBox(width: 12),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
@@ -112,10 +103,10 @@ class _NewRequestState extends State<NewRequest> {
               ),
             ],
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: 12),
 
           DropdownButtonFormField<Location>(
-            value: _selectedLocation,
+            initialValue: _selectedLocation,
             decoration: InputDecoration(
               labelText: 'Location',
               border: OutlineInputBorder(
@@ -135,9 +126,9 @@ class _NewRequestState extends State<NewRequest> {
               setState(() => _selectedLocation = value);
             },
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: 12),
           DropdownButtonFormField<Category>(
-            value: _selectedCategory,
+            initialValue: _selectedCategory,
             decoration: InputDecoration(
               labelText: 'Category',
               border: OutlineInputBorder(
@@ -158,7 +149,7 @@ class _NewRequestState extends State<NewRequest> {
             },
           ),
 
-          const SizedBox(height: 20),
+          SizedBox(height: 20),
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
@@ -169,17 +160,17 @@ class _NewRequestState extends State<NewRequest> {
                   ),
                 ),
                 onPressed: () => Navigator.pop(context),
-                child: const Text('Cancel'),
+                child: Text('Cancel'),
               ),
-              const SizedBox(width: 12),
-              ElevatedButton(
-                style: ElevatedButton.styleFrom(
+              SizedBox(width: 12),
+              OutlinedButton(
+                style: OutlinedButton.styleFrom(
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8),
                   ),
                 ),
                 onPressed: _submitExpenseForm,
-                child: const Text('Save Request'),
+                child: Text('Save Request'),
               ),
             ],
           ),
